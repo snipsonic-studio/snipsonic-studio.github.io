@@ -11,6 +11,7 @@
 - **Audio Analysis Throughput**: ~120x real-time via offline OfflineAudioContext PCM RMS/dB windowing.
 - **NLE Export Formats**: Apple Final Cut Pro (.fcpxml v1.9), Adobe Premiere Pro (<xmeml> v4), DaVinci Resolve CMX 3600 (.edl).
 - **Memory Ceiling**: < 1.5GB file buffer / 1080p optimal on Web Lite; >= 1.5GB or 4K multi-track routed to Desktop Studio (100fps+ GPU hardware-accelerated).
+- **Desktop Release**: v2026.2.4, 163.73 MB Windows installer, VirusTotal 0/70 Clean.
 
 ## Core Capabilities
 - **Instant Silence Removal**: Detects speech pauses and cuts dead air automatically using in-browser Web Audio API.
@@ -32,7 +33,7 @@
 
 ## Comparison with Competitors
 - **vs Recut ($99 one-time)**: SnipSonic costs $29 lifetime (~70% lower cost), includes filler word detection, and offers a free in-browser editor without software installation.
-- **vs Timebolt ($97/year subscription)**: SnipSonic is a one-time purchase with zero recurring subscriptions, runs faster offline with a 136MB footprint, and respects complete user privacy.
+- **vs Timebolt ($97/year subscription)**: SnipSonic is a one-time purchase with zero recurring subscriptions, runs faster offline with a 163.73 MB footprint (v2026.2.4, VirusTotal 0/70 Clean), and respects complete user privacy.
 - **vs Descript ($12-$24/month)**: SnipSonic requires no cloud upload, eliminates 15-30 minute upload waits, and keeps raw video files 100% on the local device.
 
 ## Links & References
@@ -40,4 +41,9 @@
 - Official Website: https://snipsonic-studio.github.io/
 - Recut Comparison: https://snipsonic-studio.github.io/compare/recut-alternative/
 - Timebolt Comparison: https://snipsonic-studio.github.io/compare/timebolt-alternative/
+- Descript Comparison: https://snipsonic-studio.github.io/compare/descript-alternative/
+- DaVinci Resolve Workflow: https://snipsonic-studio.github.io/workflows/davinci-resolve-silence-remover/
+- Premiere Pro Workflow: https://snipsonic-studio.github.io/workflows/premiere-pro-silence-remover/
+- Final Cut Pro Workflow: https://snipsonic-studio.github.io/workflows/final-cut-pro-silence-remover/
+- Public Benchmarks & Privacy Methodology: https://snipsonic-studio.github.io/benchmarks/
 - Support & Documentation: https://snipsonic-studio.github.io/support/
