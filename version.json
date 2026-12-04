@@ -1,18 +1,17 @@
 {
-  "latest_version": "2026.2.4",
-  "release_date": "2026-11-22",
+  "latest_version": "2026.2.5",
+  "release_date": "2026-12-04",
   "mandatory": false,
   "min_supported_version": "2026.1",
-  "download_url": "https://github.com/snipsonic-studio/snipsonic-studio.github.io/releases/download/v2026.2.4/SnipSonic_Studio_v2026.2.4_Portable_Win64.zip",
-  "sha256": "4e5c56f925149c606ca11c8e576abbf5fe4d40d0134a8e2c1a370c8539b62907",
-  "file_size_bytes": 251801698,
-  "installer_download_url": "https://github.com/snipsonic-studio/snipsonic-studio.github.io/releases/download/v2026.2.4/SnipSonic_Studio_Setup_v2026.2.4.exe",
-  "installer_sha256": "ede03991de7cbbd9947d312782d8eeaa8cedfd1f222e705c0a7615b2ca485f9f",
-  "installer_size_bytes": 171680169,
+  "download_url": "https://github.com/snipsonic-studio/snipsonic-studio.github.io/releases/download/v2026.2.5/SnipSonic_Studio_v2026.2.5_Portable_Win64.zip",
+  "sha256": "84e59e30c7aaf376f15c19a72104b51acb981a49ef7b524a987322577bd4edae",
+  "file_size_bytes": 251802100,
+  "installer_download_url": "https://github.com/snipsonic-studio/snipsonic-studio.github.io/releases/download/v2026.2.5/SnipSonic_Studio_Setup_v2026.2.5.exe",
+  "installer_sha256": "6638a945142ead025b95642920586ba4d42d8a329f5c302c61099e3bf277c1cb",
+  "installer_size_bytes": 171680089,
   "changelog": [
-    "Instant Splash Bootstrap: Sub-200ms cold boot with smooth Adobe-style 1.8s minimum display duration.",
-    "Dynamic Audio Gain: Balanced Dynamic Headroom (K_nominal=0.50) + Soft-Knee Saturation for pristine real-time playback.",
-    "Master VU Meter Ballistics: Dynamic peak tracking reacting accurately to timeline track gain adjustments.",
-    "Lossless Gain Export: Full user gain preservation across FFmpeg MP4 export and NLE timeline XMLs."
+    "FFmpeg 8.x Compatibility: Added -/filter_complex support with automatic fallback to -filter_complex_script for FFmpeg 7.x and earlier.",
+    "Export Pipeline Hardening: Verified closed-loop jumpcut MP4 export stability and zero-drift render timing.",
+    "Full v2026.2 Studio Engine: Instant Splash Bootstrap (< 200ms), Dynamic Audio Gain, Master VU Peak Tracking, and 100% offline Faster-Whisper."
   ]
 }
