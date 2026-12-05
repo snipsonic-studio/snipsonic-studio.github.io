@@ -1,17 +1,18 @@
 {
-  "latest_version": "2026.2.5",
-  "release_date": "2026-12-04",
+  "latest_version": "2026.2.6",
+  "release_date": "2026-12-05",
   "mandatory": false,
   "min_supported_version": "2026.1",
-  "download_url": "https://github.com/snipsonic-studio/snipsonic-studio.github.io/releases/download/v2026.2.5/SnipSonic_Studio_v2026.2.5_Portable_Win64.zip",
-  "sha256": "84e59e30c7aaf376f15c19a72104b51acb981a49ef7b524a987322577bd4edae",
-  "file_size_bytes": 251802100,
-  "installer_download_url": "https://github.com/snipsonic-studio/snipsonic-studio.github.io/releases/download/v2026.2.5/SnipSonic_Studio_Setup_v2026.2.5.exe",
-  "installer_sha256": "6638a945142ead025b95642920586ba4d42d8a329f5c302c61099e3bf277c1cb",
-  "installer_size_bytes": 171680089,
+  "support_gas_url": "https://script.google.com/macros/s/AKfycbx-Kh_rfk9-9YuUEtQgxY561KgyjuVI6ICYwyv9YvM6b-s4tIjikCyxd63Qul2YTRmQGg/exec",
+  "download_url": "https://github.com/snipsonic-studio/snipsonic-studio.github.io/releases/download/v2026.2.6/SnipSonic_Studio_v2026.2.6_Portable_Win64.zip",
+  "sha256": "9e50584d2aa13d3ed04fa0bc5b6ff6113cc639cdc8b8d1f69590d96778671842",
+  "file_size_bytes": 251799907,
+  "installer_download_url": "https://github.com/snipsonic-studio/snipsonic-studio.github.io/releases/download/v2026.2.6/SnipSonic_Studio_Setup_v2026.2.6.exe",
+  "installer_sha256": "9c121f47f8eba60bf8dfd2ed86a2c2287723117ea4d251e415be89fdc4bfdbf9",
+  "installer_size_bytes": 171672100,
   "changelog": [
-    "FFmpeg 8.x Compatibility: Added -/filter_complex support with automatic fallback to -filter_complex_script for FFmpeg 7.x and earlier.",
-    "Export Pipeline Hardening: Verified closed-loop jumpcut MP4 export stability and zero-drift render timing.",
-    "Full v2026.2 Studio Engine: Instant Splash Bootstrap (< 200ms), Dynamic Audio Gain, Master VU Peak Tracking, and 100% offline Faster-Whisper."
+    "Dynamic Support Hub Routing: In-App Feedback now automatically resolves the live Support Hub endpoint from version.json.",
+    "Official Support Channel Migration: Migrated Support Hub, attachments, and ticket notifications to snipsonic.studio@gmail.com.",
+    "Includes all v2026.2.5 FFmpeg 8.x compatibility & Studio Engine improvements."
   ]
 }
