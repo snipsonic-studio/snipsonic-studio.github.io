@@ -1,18 +1,18 @@
 {
-  "latest_version": "2026.2.6",
+  "latest_version": "2026.2.7",
   "release_date": "2026-12-05",
   "mandatory": false,
   "min_supported_version": "2026.1",
   "support_gas_url": "https://script.google.com/macros/s/AKfycbx-Kh_rfk9-9YuUEtQgxY561KgyjuVI6ICYwyv9YvM6b-s4tIjikCyxd63Qul2YTRmQGg/exec",
-  "download_url": "https://github.com/snipsonic-studio/snipsonic-studio.github.io/releases/download/v2026.2.6/SnipSonic_Studio_v2026.2.6_Portable_Win64.zip",
-  "sha256": "9e50584d2aa13d3ed04fa0bc5b6ff6113cc639cdc8b8d1f69590d96778671842",
-  "file_size_bytes": 251799907,
-  "installer_download_url": "https://github.com/snipsonic-studio/snipsonic-studio.github.io/releases/download/v2026.2.6/SnipSonic_Studio_Setup_v2026.2.6.exe",
-  "installer_sha256": "9c121f47f8eba60bf8dfd2ed86a2c2287723117ea4d251e415be89fdc4bfdbf9",
-  "installer_size_bytes": 171672100,
+  "download_url": "https://github.com/snipsonic-studio/snipsonic-studio.github.io/releases/download/v2026.2.7/SnipSonic_Studio_v2026.2.7_Portable_Win64.zip",
+  "sha256": "71dc9f92b35837edeee2ce8fd2091990155ac340790dd11b0eeab06dad8b7e9b",
+  "file_size_bytes": 251843739,
+  "installer_download_url": "https://github.com/snipsonic-studio/snipsonic-studio.github.io/releases/download/v2026.2.7/SnipSonic_Studio_Setup_v2026.2.7.exe",
+  "installer_sha256": "37d6f7075348b14552b0561f8fc9e96d88a92c33dfec0eafcb3c142725cf2489",
+  "installer_size_bytes": 171717953,
   "changelog": [
-    "Dynamic Support Hub Routing: In-App Feedback now automatically resolves the live Support Hub endpoint from version.json.",
-    "Official Support Channel Migration: Migrated Support Hub, attachments, and ticket notifications to snipsonic.studio@gmail.com.",
-    "Includes all v2026.2.5 FFmpeg 8.x compatibility & Studio Engine improvements."
+    "Warm-Paper Light Mode Default (Kyoto Washi & Imperial Jade): Complete Studio UI/UX redesign with anti-glare warm paper palette, Obsidian Studio Dark secondary theme, and frameless circular loading indicator.",
+    "Silence Jumpcut v2 (Voice & Audio Level): Added dual detection modes for both human speech and gameplay/SFX audio, instant sub-millisecond threshold tuning, 1-click gameplay mode banner, and accurate Project Statistics & ROI badges.",
+    "Includes all v2026.2.6 Dynamic Support Hub routing, FFmpeg 8.x compatibility, and 100% offline Faster-Whisper engine."
   ]
 }
