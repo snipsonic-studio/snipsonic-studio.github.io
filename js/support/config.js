@@ -2,12 +2,12 @@
 export const HUB_CONFIG = {
   APP_NAME: "SnipSonic Studio",
   // Provider: "GOOGLE_APPS_SCRIPT" (Creates GitHub Issue + Drive Attachments + Gmail)
-  // Fallback: "FORMSUBMIT" (Direct email to phuong.autoart2@gmail.com)
+  // Fallback: "FORMSUBMIT" (Direct email to snipsonic.studio@gmail.com)
   PROVIDER: "GOOGLE_APPS_SCRIPT",
   ENDPOINTS: {
-    // Live Google Apps Script Web App (Connected to phuong.autoart2@gmail.com & GitHub Issues)
-    GOOGLE_APPS_SCRIPT: "https://script.google.com/macros/s/AKfycbxS0zHhOgpjxcxmLmLAJA-3TrObtg4cbVeaUigrzXv4HcqSSXzeJr0ueuvcu6p5qVpC6g/exec",
-    FORMSUBMIT: "https://formsubmit.co/ajax/phuong.autoart2@gmail.com",
+    // Live Google Apps Script Web App (Connected to snipsonic.studio@gmail.com & GitHub Issues)
+    GOOGLE_APPS_SCRIPT: "https://script.google.com/macros/s/AKfycbx-Kh_rfk9-9YuUEtQgxY561KgyjuVI6ICYwyv9YvM6b-s4tIjikCyxd63Qul2YTRmQGg/exec",
+    FORMSUBMIT: "https://formsubmit.co/ajax/snipsonic.studio@gmail.com",
     WEB3FORMS: "https://api.web3forms.com/submit"
   },
   LIMITS: {

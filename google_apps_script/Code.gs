@@ -4,7 +4,7 @@
  * 1. Saves user attachments to Google Drive folder ('SnipSonic Support Attachments')
  * 2. Creates a GitHub Issue in the repository with system telemetry & Drive links
  * 3. Logs ticket to Google Sheet (optional auto-created)
- * 4. Sends instant email notification to phuong.autoart2@gmail.com with Reply-To set to user
+ * 4. Sends instant email notification to snipsonic.studio@gmail.com with Reply-To set to user
  *
  * Strict modular rule: < 300 lines.
  */
@@ -14,7 +14,7 @@ const CONFIG = {
   GITHUB_OWNER: "snipsonic-studio",
   GITHUB_REPO: "snipsonic-studio.github.io", // or target SnipSonic repository
   GITHUB_TOKEN: "", // Paste your GitHub Personal Access Token (PAT) here or in Script Properties
-  ADMIN_EMAIL: "phuong.autoart2@gmail.com",
+  ADMIN_EMAIL: "snipsonic.studio@gmail.com",
   DRIVE_FOLDER_NAME: "SnipSonic Support Attachments",
   ENABLE_SHEET_LOGGING: true
 };
