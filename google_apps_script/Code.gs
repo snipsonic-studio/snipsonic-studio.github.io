@@ -12,7 +12,7 @@
 // CONFIGURATION (Can also be set in Project Settings > Script Properties)
 const CONFIG = {
   GITHUB_OWNER: "snipsonic-studio",
-  GITHUB_REPO: "snipsonic-studio.github.io", // or target SnipSonic repository
+  GITHUB_REPO: "snipsonic-inbox", // Private customer messages & support inbox repository
   GITHUB_TOKEN: "", // Paste your GitHub Personal Access Token (PAT) here or in Script Properties
   ADMIN_EMAIL: "snipsonic.studio@gmail.com",
   DRIVE_FOLDER_NAME: "SnipSonic Support Attachments",
