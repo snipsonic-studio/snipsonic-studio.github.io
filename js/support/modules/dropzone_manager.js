@@ -13,28 +13,34 @@ export class DropzoneManager {
   }
 
   bindEvents() {
+    if (!this.dropzoneEl || !this.fileInputEl) return;
+
     ["dragenter", "dragover"].forEach((evt) => {
       this.dropzoneEl.addEventListener(evt, (e) => {
         e.preventDefault();
-        this.dropzoneEl.classList.add("border-sky-400", "bg-sky-950/20");
+        this.dropzoneEl.classList.add("border-emerald-500", "bg-emerald-500/5");
       });
     });
 
     ["dragleave", "drop"].forEach((evt) => {
       this.dropzoneEl.addEventListener(evt, (e) => {
         e.preventDefault();
-        this.dropzoneEl.classList.remove("border-sky-400", "bg-sky-950/20");
+        this.dropzoneEl.classList.remove("border-emerald-500", "bg-emerald-500/5");
       });
     });
 
     this.dropzoneEl.addEventListener("drop", (e) => {
       e.preventDefault();
-      this.dropzoneEl.classList.remove("border-sky-400", "bg-sky-950/20");
-      this.handleFiles(e.dataTransfer.files);
+      this.dropzoneEl.classList.remove("border-emerald-500", "bg-emerald-500/5");
+      if (e.dataTransfer?.files?.length) {
+        this.handleFiles(e.dataTransfer.files);
+      }
     });
 
     this.fileInputEl.addEventListener("change", (e) => {
-      this.handleFiles(e.target.files);
+      if (e.target.files?.length) {
+        this.handleFiles(e.target.files);
+      }
     });
 
     this.dropzoneEl.addEventListener("click", () => {
@@ -56,20 +62,20 @@ export class DropzoneManager {
 
   isTextLogFile(file) {
     const logExtensions = [".log", ".txt", ".json", ".srt", ".xml"];
-    return logExtensions.some(ext => file.name.toLowerCase().endsWith(ext));
+    return logExtensions.some((ext) => file.name.toLowerCase().endsWith(ext));
   }
 
   isBinaryFile(file) {
-    const binaryExtensions = [".png", ".jpg", ".jpeg", ".mp4", ".webm"];
-    return binaryExtensions.some(ext => file.name.toLowerCase().endsWith(ext));
+    const binaryExtensions = [".png", ".jpg", ".jpeg", ".webp", ".mp4", ".webm"];
+    return binaryExtensions.some((ext) => file.name.toLowerCase().endsWith(ext));
   }
 
   readTextFile(file) {
     const reader = new FileReader();
     reader.onload = (e) => {
-      const content = e.target.result;
+      const content = String(e.target.result || "");
       if (content.length > HUB_CONFIG.LIMITS.MAX_INLINE_LOG_CHARS) {
-        this.showError(`Log file too large: ${file.name} (${Math.round(content.length/1024)}KB)`);
+        this.showError(`Log file too large: ${file.name} (${Math.round(content.length / 1024)}KB)`);
         return;
       }
       this.inlineTextLogs.push({ name: file.name, content });
@@ -89,30 +95,33 @@ export class DropzoneManager {
   }
 
   updateFileList() {
+    if (!this.fileListEl) return;
     this.fileListEl.innerHTML = "";
     const allFiles = [...this.inlineTextLogs, ...this.binaryFiles];
 
     allFiles.forEach((file, index) => {
       const fileItem = document.createElement("div");
-      fileItem.className = "flex items-center justify-between p-2 bg-[#0F172A]/50 rounded";
+      fileItem.className = "flex items-center justify-between gap-2 px-3 py-2 bg-[var(--color-surface-base)] border border-[var(--color-border-subtle)] rounded-xl";
 
       const fileInfo = document.createElement("div");
-      fileInfo.className = "flex items-center space-x-2";
+      fileInfo.className = "flex items-center gap-2 min-w-0";
 
       const fileIcon = document.createElement("div");
-      fileIcon.className = "w-6 h-6 flex items-center justify-center bg-[#38BDF8]/20 rounded";
-      fileIcon.innerHTML = "<svg class=\"w-4 h-4 text-[#38BDF8]\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z\"></path></svg>";
+      fileIcon.className = "w-6 h-6 shrink-0 flex items-center justify-center bg-emerald-500/10 text-emerald-700 rounded-md";
+      fileIcon.innerHTML = "<svg class=\"w-3.5 h-3.5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z\"></path></svg>";
 
       const fileName = document.createElement("span");
-      fileName.className = "text-sm";
+      fileName.className = "text-xs font-medium text-[var(--color-text-primary)] truncate";
       fileName.textContent = file.name;
 
       fileInfo.appendChild(fileIcon);
       fileInfo.appendChild(fileName);
 
       const removeBtn = document.createElement("button");
-      removeBtn.className = "text-[#F59E0B] hover:text-[#F59E0B]/80";
-      removeBtn.innerHTML = "<svg class=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 18L18 6M6 6l12 12\"></path></svg>";
+      removeBtn.type = "button";
+      removeBtn.setAttribute("aria-label", `Remove ${file.name}`);
+      removeBtn.className = "shrink-0 p-1 rounded text-[var(--color-text-muted)] hover:text-red-600 transition cursor-pointer";
+      removeBtn.innerHTML = "<svg class=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 18L18 6M6 6l12 12\"></path></svg>";
       removeBtn.addEventListener("click", () => this.removeFile(index));
 
       fileItem.appendChild(fileInfo);
@@ -120,8 +129,9 @@ export class DropzoneManager {
       this.fileListEl.appendChild(fileItem);
     });
 
-    // Update the hidden input with inline logs
-    this.inlineLogInputEl.value = JSON.stringify(this.inlineTextLogs);
+    if (this.inlineLogInputEl) {
+      this.inlineLogInputEl.value = JSON.stringify(this.inlineTextLogs);
+    }
   }
 
   removeFile(index) {
@@ -134,8 +144,9 @@ export class DropzoneManager {
   }
 
   showError(message) {
+    if (!this.fileListEl) return;
     const errorEl = document.createElement("div");
-    errorEl.className = "text-[#F59E0B] text-sm mb-2";
+    errorEl.className = "text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2 mb-1";
     errorEl.textContent = message;
     this.fileListEl.appendChild(errorEl);
     setTimeout(() => errorEl.remove(), 5000);
@@ -143,7 +154,7 @@ export class DropzoneManager {
 
   getFormData() {
     const formData = new FormData();
-    this.binaryFiles.forEach(file => formData.append("attachments", file));
+    this.binaryFiles.forEach((file) => formData.append("attachments", file));
     return formData;
   }
 }
