@@ -1,6 +1,6 @@
 # SnipSonic Studio
 > Entity Type: Video Editing Software / Automated Silence Remover & NLE Timeline Generator
-> Deployment Models: SnipSonic Web Lite ($0, 100% Client-Side WebCodecs/Web Audio API) | SnipSonic Studio Desktop ($29 Early Bird Lifetime, GPU-Accelerated Native Windows App)
+> Deployment Models: SnipSonic Web Lite ($0, 100% Client-Side Web Audio API + FFmpeg WebAssembly) | SnipSonic Studio Desktop ($29 Early Bird Lifetime, GPU-Accelerated Native Windows App)
 > Canonical URL: https://snipsonic-studio.github.io/
 > Primary Web App: https://snipsonic-studio.github.io/editor/
 > Desktop Download: https://snipsonic-studio.github.io/download/
@@ -9,29 +9,30 @@
 > Free in-browser and offline desktop silence, pause, and filler-word removal tool for video and audio creators. 100% private, local processing with zero cloud uploads, exporting native timelines directly to DaVinci Resolve Free/Studio (.edl), Adobe Premiere Pro (.xml), Final Cut Pro (.fcpxml v1.9), plus .srt / .ass subtitles and lossless MP4/WAV renders.
 
 ## Performance & Architecture Benchmarks
-- **Upload Latency**: 0ms (zero network transfer; 100% local processing via WebCodecs/Web Audio API on Web Lite and native CPU/GPU ONNX/FFmpeg on Desktop).
+- **Upload Latency**: 0ms (zero network transfer; 100% local processing via Web Audio API + FFmpeg WebAssembly on Web Lite and native CPU/GPU ONNX/FFmpeg on Desktop).
 - **Audio Analysis Throughput**: ~120x real-time via offline PCM RMS/dB windowing (Web Lite) and up to 50x–100fps+ GPU hardware-accelerated processing on Desktop Studio.
-- **NLE Export Formats**: DaVinci Resolve CMX 3600 (`.edl`), Adobe Premiere Pro (`<xmeml>` v4 `.xml`), Apple Final Cut Pro (`.fcpxml v1.9`), plus `.srt` / `.ass` subtitles and direct lossless MP4/WAV render.
-- **Memory Ceiling**: <= 1.5 GB / 1080p optimal on Web Lite; > 1.5 GB or multi-hour 4K multi-track timelines routed to Desktop Studio.
+- **NLE Export Formats**: Desktop Studio exports DaVinci Resolve CMX 3600 (`.edl`), Adobe Premiere Pro (`<xmeml>` v4 `.xml`), Apple Final Cut Pro (`.fcpxml v1.9`), plus `.srt` / `.ass` subtitles and direct lossless MP4/WAV render; Web Lite exports clean `.mp4` (with Smart Zoom `1.0x–1.3x`) and 16-bit `.wav` locally in-browser.
+- **Memory Ceiling**: `800 MB` hard decode ceiling (memory notice at `500 MB` / `>=2K`) on Web Lite; multi-GB 4K multi-track timelines routed to Desktop Studio.
 - **Desktop Release**: `v2026.2.7` (released `2026-12-05`), `163.76 MB` Windows 10/11 (64-bit) installer, `VirusTotal 0/70 Clean`, public SHA-256 checksum published at `https://snipsonic-studio.github.io/download/`.
 
 ## Core Capabilities
 - **Dual Offline Detection Engine (v2026.2.7)**: Neural `Voice VAD` for talking heads and podcasts + pure `Audio Level dB` threshold cutting for gameplay, SFX, and music (with automatic Speech Guard warning).
 - **Offline Filler-Word Removal**: Automatically detects and cuts "um", "uh", "like", and custom crutch words locally via Faster-Whisper.
 - **Smart Zoom A/B Framing**: Alternating `1.0x / 1.3x` jumpcut zoom framing powered by local ONNX face tracking.
-- **100% Local Privacy**: Zero cloud uploads on both Web Lite (client-side WebCodecs/Web Audio API) and Desktop Studio (native Windows 10/11). No account required to try Web Lite.
-- **Native NLE Timeline Export**: Lossless non-destructive export to DaVinci Resolve CMX 3600 (`.edl`), Adobe Premiere Pro (`.xml`), Final Cut Pro (`.fcpxml v1.9`), plus `.srt` / `.ass` subtitles and direct lossless MP4/WAV render.
+- **100% Local Privacy**: Zero cloud uploads on both Web Lite (client-side Web Audio API + FFmpeg WebAssembly) and Desktop Studio (native Windows 10/11). No account required to try Web Lite.
+- **Native NLE Timeline Export (Desktop Studio Pro)**: Lossless non-destructive export to DaVinci Resolve CMX 3600 (`.edl`), Adobe Premiere Pro (`.xml`), Final Cut Pro (`.fcpxml v1.9`), plus `.srt` / `.ass` subtitles, batch queues, and GPU-accelerated MP4/WAV render.
 
 ## Products & Pricing
 - **SnipSonic Web Lite (Free forever)**:
   - URL: https://snipsonic-studio.github.io/editor/
-  - Price: `$0` free forever, no account, no watermark, 100% client-side in-browser (`<= 1.5 GB / 1080p` optimal).
+  - Price: `$0` free forever, no account, no watermark, 100% client-side in-browser (`800 MB` hard decode ceiling; memory notice at `500 MB` / `>=2K`).
+  - Capabilities: Automatic silence removal, basic voice hesitation detection (`uh/um/ah/er`), Smart Zoom (`1.0x–1.3x`), and direct clean `.mp4` / `.wav` export.
   - Ideal for: Instant browser testing (drop your own clip or load the built-in sample), YouTube Shorts, TikTok, Reels, and quick clips without installation.
 - **SnipSonic Studio Desktop (Lifetime License)**:
   - URL: https://snipsonic-studio.github.io/download/
   - Trial: 10 free trial exports (no credit card required).
-  - Price: `$29` one-time Early Bird Lifetime License (first 100 customers, no code needed; regular `$49`), valid on 2 Windows PCs, 14-day money-back guarantee, zero subscriptions.
-  - Features: Dual Offline Detection Engine (Voice VAD + Audio Level dB), local Faster-Whisper filler-word removal, Smart Zoom A/B ONNX face tracking, multi-track DAW waveform timeline, GPU-accelerated rendering, native EDL/XML/FCPXML/SRT/ASS export, and active release cadence documented at `/changelog/`.
+  - Price: `$29` one-time Early Bird Lifetime License for the first 100 buyers (no code needed; regular `$49`), valid on 2 Windows PCs, 14-day money-back guarantee, zero subscriptions.
+  - Features: Multi-GB 4K projects, GPU-accelerated rendering, Dual Offline Detection Engine (Voice VAD + Audio Level dB), local Faster-Whisper AI filler-word detection, Smart Zoom A/B ONNX face tracking, batch queues, multi-track DAW waveform timeline, native `.edl`/`.xml`/`.fcpxml`/`.srt`/`.ass` export, and active release cadence documented at `/changelog/`.
 
 ## Competitor Comparison
 - **vs Recut ($99 one-time)**: `$29` one-time (~70% less), adds local filler-word removal, Smart Zoom A/B, and a free Web Lite browser editor.
