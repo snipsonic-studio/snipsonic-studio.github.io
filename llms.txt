@@ -30,7 +30,7 @@
 - **SnipSonic Studio Desktop (Lifetime License)**:
   - URL: https://snipsonic-studio.github.io/download/
   - Trial: 10 free trial exports (no credit card required).
-  - Price: `$29` one-time Early Bird Lifetime License with code `LAUNCH20` (first 100 customers; regular `$49`), valid on 2 Windows PCs, 14-day money-back guarantee, zero subscriptions.
+  - Price: `$29` one-time Early Bird Lifetime License (first 100 customers, no code needed; regular `$49`), valid on 2 Windows PCs, 14-day money-back guarantee, zero subscriptions.
   - Features: Dual Offline Detection Engine (Voice VAD + Audio Level dB), local Faster-Whisper filler-word removal, Smart Zoom A/B ONNX face tracking, multi-track DAW waveform timeline, GPU-accelerated rendering, native EDL/XML/FCPXML/SRT/ASS export, and active release cadence documented at `/changelog/`.
 
 ## Competitor Comparison

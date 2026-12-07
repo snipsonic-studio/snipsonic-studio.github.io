@@ -45,7 +45,7 @@ SnipSonic is designed as an upstream pre-cut tool that integrates seamlessly int
 ## 6. Pricing & Lifetime License Details
 - **Web Lite Editor**: Free ($0) forever.
 - **Desktop Studio Lifetime**: $29 USD (one-time payment, no recurring monthly subscription).
-- **Accepted Discounts**: `LAUNCH20` ($20 off regular $49 list price) or `FIRST30` (30% discount).
+- **Early Bird Offer**: `$29` one-time direct pricing for the first 100 licenses (regular `$49`; no discount code needed).
 - **Payment Processor**: Dodo Payments (PCI-DSS Level 1 compliant).
 - **Operating Systems**: Web (any Chromium browser, Chrome, Edge, Brave), Desktop (Windows 10/11 64-bit).
 

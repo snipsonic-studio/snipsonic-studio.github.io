@@ -29,33 +29,6 @@
     } catch (e) {}
   }
 
-  function fallbackCopy(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.top = "-9999px";
-    ta.style.left = "-9999px";
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand("copy");
-    } catch (e) {}
-    document.body.removeChild(ta);
-  }
-
-  function copyCode(code, onDone) {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      navigator.clipboard.writeText(code).then(onDone, function () {
-        fallbackCopy(code);
-        onDone();
-      });
-    } else {
-      fallbackCopy(code);
-      onDone();
-    }
-  }
-
   function initBanner() {
     var banner = document.getElementById("ph-launch-banner");
     if (!banner) return;
@@ -85,27 +58,6 @@
     }
 
     banner.hidden = false;
-
-    var copyBtn = document.getElementById("ph-banner-copy-btn");
-    if (copyBtn && !copyBtn.getAttribute("data-ph-bound")) {
-      copyBtn.setAttribute("data-ph-bound", "1");
-      var resetTimer = null;
-      copyBtn.addEventListener("click", function () {
-        var code = copyBtn.getAttribute("data-code") || "LAUNCH20";
-        var defaultLabel = copyBtn.getAttribute("data-default-label") || "LAUNCH20";
-        var copiedLabel = copyBtn.getAttribute("data-copied-label") || "Copied!";
-        copyCode(code, function () {
-          copyBtn.textContent = copiedLabel;
-          if (resetTimer) {
-            window.clearTimeout(resetTimer);
-          }
-          resetTimer = window.setTimeout(function () {
-            copyBtn.textContent = defaultLabel;
-            resetTimer = null;
-          }, 2000);
-        });
-      });
-    }
 
     var dismissBtn = document.getElementById("ph-banner-dismiss-btn");
     if (dismissBtn && !dismissBtn.getAttribute("data-ph-bound")) {
